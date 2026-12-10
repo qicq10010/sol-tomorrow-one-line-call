@@ -29,6 +29,10 @@ def sentence_ok(text):
         )
     if "\n" in text or "\r" in text:
         raise ValueError("entry must fit on one line")
+    if "$" not in text:
+        raise ValueError("a price call must name a price level")
+    if "Dec 11" not in text:
+        raise ValueError("a tomorrow call must name the date Dec 11")
     return text
 
 
